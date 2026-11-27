@@ -418,6 +418,8 @@ namespace Ogre
         static bool isRightHanded();
         static Real boundingRadiusFromAABB(const AxisAlignedBox& aabb);
 
+        static uint16_t make_half_float(float f);
+
         static size_t gcd( size_t a, size_t b )
         {
             return b == 0u ? a : gcd( b, a % b );

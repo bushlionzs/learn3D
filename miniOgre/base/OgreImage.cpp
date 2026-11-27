@@ -18,6 +18,20 @@
 #endif
 namespace Ogre {
 
+    Ogre::PixelFormat translateKtxFormat(gli::texture::format_type format)
+    {
+        switch (format)
+        {
+        case gli::FORMAT_RGBA16_SFLOAT_PACK16:
+            return Ogre::PF_FLOAT16_RGBA;
+        case gli::FORMAT_RGBA8_UNORM_PACK8:
+            return Ogre::PF_A8B8G8R8;
+        default:
+            assert_invariant(false);
+        }
+        return Ogre::PF_FLOAT16_RGBA;
+    }
+
     CImage::CImage()
     {
         mImageData = nullptr;
@@ -96,6 +110,7 @@ namespace Ogre {
         }
     }
 
+
     bool CImage::loadImageInfo(
         const uint8_t* data, 
         uint32_t byteCount, 
@@ -135,6 +150,19 @@ namespace Ogre {
             
         case Ogre::ImageType::ImageType_DDS:
             return DDSImage::load_simple_info((const char*)data, byteCount, imageInfo);
+        case Ogre::ImageType::ImageType_KTX:
+        {
+            gli::texture tmp = gli::load((const char*)data, byteCount);
+            assert_invariant(!tmp.empty());
+            imageInfo.width = static_cast<uint32_t>(tmp.extent().x);
+            imageInfo.height = static_cast<uint32_t>(tmp.extent().y);
+            imageInfo.num_mipmaps = static_cast<uint32_t>(tmp.levels()) - 1;
+            imageInfo.face = tmp.faces();
+            imageInfo.size = tmp.size();
+            auto ktxFormat = tmp.format();
+            imageInfo.format = translateKtxFormat(ktxFormat);
+            return true;
+        }
         default:
             assert_invariant(false);
             return false;
@@ -143,19 +171,7 @@ namespace Ogre {
         
     }
 
-    Ogre::PixelFormat translateKtxFormat(gli::texture::format_type format)
-    {
-        switch (format)
-        {
-        case gli::FORMAT_RGBA16_SFLOAT_PACK16:
-            return Ogre::PF_FLOAT16_RGBA;
-        case gli::FORMAT_RGBA8_UNORM_PACK8:
-            return Ogre::PF_A8B8G8R8;
-        default:
-            assert_invariant(false);
-        }
-        return Ogre::PF_FLOAT16_RGBA;
-    }
+    
     bool CImage::loadImageInfo(
         const std::string& name,
         ImageInfo& imageInfo,
@@ -184,9 +200,19 @@ namespace Ogre {
             res = ResourceManager::getSingleton().getResourceInfo(name);
         }
         
-
         std::string content;
-        CommonUtils::get_file_content(res->_fullname.c_str(), content, 2048);
+        uint32_t size = 4096;
+        if (type == Ogre::ImageType::ImageType_KTX)
+        {
+            size = CommonUtils::get_file_size(res->_fullname.c_str());
+        }
+
+        if (type == Ogre::ImageType::ImageType_JPG)
+        {
+            size = 50 * 1024;
+        }
+
+        CommonUtils::get_file_content(res->_fullname.c_str(), content, size);
 
         const char* data = content.c_str();
         uint32_t byteCount = content.size();

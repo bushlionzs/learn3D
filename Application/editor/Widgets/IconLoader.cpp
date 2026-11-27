@@ -83,7 +83,7 @@ string Icon::GetFilePath() const
 {
     if (!m_texture)
         return "";
-    const String& name = m_texture->getName();
+    const Ogre::String& name = m_texture->getName();
     ResourceInfo* resInfo = Ogre::ResourceManager::getSingleton().getResourceInfo(name);
     return resInfo->_fullname;
 }

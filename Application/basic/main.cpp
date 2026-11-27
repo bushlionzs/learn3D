@@ -3,6 +3,7 @@
 #include "platform_log.h"
 #include "ManualApplication.h"
 #include <time_util.h>
+
 int main()
 {
 	platform_log_init();

@@ -44,11 +44,11 @@ bool GameUI::appInit()
     mGUIContext = CEGUIManager::getSingleton().getGUIContext();
   /*  new CGameTableManager;
     CGameTableManager::GetSingleton().Initialize();*/
-    //HelloDemo1();
+    HelloDemo1();
     //ToolTipDemo();
     //SelfEquipDemo();
     //PackageDemo();
-    PbrDemo();
+    //PbrDemo();
 	return true;
 }
 
@@ -71,12 +71,22 @@ void GameUI::setup(
     Ogre::SceneManager* sceneManager,
     GameCamera* gameCamera)
 {
+    InputManager::getSingletonPtr()->addListener(this);
 
+    mGUIContext = CEGUIManager::getSingleton().getGUIContext();
+
+    helloDemo();
 }
 
 void GameUI::update(float delta)
 {
-
+    if (mAnimationState)
+    {
+        mAnimationState->addTime(delta);
+    }
+    auto& defautContext = CEGUI::System::getSingleton().getDefaultGUIContext();
+    //defautContext.injectTimePulse(delta);
+    mGUIContext->injectTimePulse(delta);
 }
 
 void GameUI::helloDemo()

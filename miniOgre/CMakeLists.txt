@@ -107,7 +107,9 @@ set( MyFavLib_LIBRARIES
 	
 target_link_libraries(${MINIOGRE_LIB_NAME} ${MyFavLib_LIBRARIES} 
 CommonUtils
-SpirvTools 
+#SpirvTools
+spirv-cross
+spirv-reflect
 utils
 tiff
 bluevk

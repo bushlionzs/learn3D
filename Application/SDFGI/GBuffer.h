@@ -1,6 +1,5 @@
 #pragma once
 #include <DriverBase.h>
-#include "ddgiTypes.h"
 #include "SDFGIContext.h"
 
 class GBuffer: public PassBase
@@ -15,9 +14,9 @@ private:
 
     void updateDescriptorSet();
 private:
-    Handle<HwRaytracingProgram> mProgramHandle;
+    filament::backend::Handle<filament::backend::HwRaytracingProgram> mProgramHandle;
 
-    std::vector<Handle<HwDescriptorSet>> mGBufferZeroSets;
+    std::vector<filament::backend::Handle<filament::backend::HwDescriptorSet>> mGBufferZeroSets;
 
     SDFGIContext& mContext;
 };

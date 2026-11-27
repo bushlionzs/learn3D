@@ -60,6 +60,15 @@ namespace CommonUtils
         return size;
     }
 
+    uint32_t get_file_size(const char* filename)
+    {
+        FILE* fp = fopen(filename, "rb");
+        fseek(fp, 0, SEEK_END);
+        uint32_t size = ftell(fp);
+        fseek(fp, 0, SEEK_SET);
+        return size;
+    }
+
     bool save_file_content(const char* filename, const std::string& content)
     {
         FILE* fp = fopen(filename, "wb");

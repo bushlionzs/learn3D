@@ -14,6 +14,7 @@ namespace Ogre {
 		_height = 0;
 		_depth = 1;
 		_face = 1;
+		_array_layer = 1;
 		_numMipmaps = 0;
 		_tex_format = Ogre::PF_R8G8B8A8;
 		_need_mipmap = true;

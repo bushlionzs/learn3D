@@ -12,6 +12,7 @@ int main()
 	AppInfo info;
 	info.useSRGB = false;
 	info.engineType = EngineType_Vulkan;
+	info.useCEGUI = true;
 	//info.engineType = EngineType_Dx12;
 	ManualApplication app;
 

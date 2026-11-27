@@ -54,6 +54,7 @@ namespace Ogre {
         uint32_t _height;
         uint32_t _depth;
         uint32_t _face;
+        uint32_t _array_layer;
         uint32_t _numMipmaps;
         uint32_t _initState;
         Ogre::PixelFormat _tex_format;

@@ -13,11 +13,11 @@
 #include "VulkanHelper.h"
 #include "VulkanBuffer.h"
 #include "glslUtil.h"
-#include <spirv.hpp>
+#include <spirv-cross/spirv.hpp>
 #include <platform_file.h>
 #include "VulkanMappings.h"
 #include "VulkanRenderTarget.h"
-#include <SPIRV_Cross/spirv_glsl.hpp>
+//#include <SPIRV_Cross/spirv_glsl.hpp>
 
 const uint32_t maxSamplerDescriptorCount = 1024;
 const uint32_t maxUniformBufferDescriptorCount = 1024;
@@ -506,6 +506,10 @@ namespace vks
 					bufferCopyRegion.imageSubresource.mipLevel = i;
 					bufferCopyRegion.imageSubresource.baseArrayLayer = face;
 					bufferCopyRegion.imageSubresource.layerCount = 1;
+					if (width == 0)
+					{
+						int kk = 0;
+					}
 					bufferCopyRegion.imageExtent.width = width;
 					bufferCopyRegion.imageExtent.height = height;
 					bufferCopyRegion.imageExtent.depth = 1;

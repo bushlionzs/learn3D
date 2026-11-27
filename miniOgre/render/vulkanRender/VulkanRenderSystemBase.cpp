@@ -683,6 +683,52 @@ void VulkanRenderSystemBase::bindComputePipeline(
         pipelineLayout, 0, index, &descriptorSet[0], 0, nullptr);
 }
 
+void VulkanRenderSystemBase::bindComputePipeline(
+    filament::backend::Handle<filament::backend::HwComputeProgram> computeProgramHandle,
+    filament::backend::Handle<filament::backend::HwCommandBuffer> cbh)
+{
+    VulkanComputeProgram* program = mResourceAllocator.handle_cast<VulkanComputeProgram*>(computeProgramHandle);
+    VulkanCommandBuffer2* vulkanBufferObject = mResourceAllocator.handle_cast<VulkanCommandBuffer2*>(cbh);
+    auto pipeline = program->getPipeline();
+    auto pipelineLayout = program->getPipelineLayout();
+
+    vkCmdBindPipeline(vulkanBufferObject->commandBuffer, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline);
+}
+
+void VulkanRenderSystemBase::bindDescriptorSet(
+    filament::backend::Handle<filament::backend::HwCommandBuffer> cbh,
+    filament::backend::Handle<filament::backend::HwComputeProgram> computeProgramHandle,
+    filament::backend::Handle<filament::backend::HwDescriptorSet>dsh)
+{
+    VulkanComputeProgram* program = mResourceAllocator.handle_cast<VulkanComputeProgram*>(computeProgramHandle);
+    VulkanCommandBuffer2* vulkanBufferObject = mResourceAllocator.handle_cast<VulkanCommandBuffer2*>(cbh);
+    auto pipeline = program->getPipeline();
+    auto pipelineLayout = program->getPipelineLayout();
+    VulkanDescriptorSet* set = mResourceAllocator.handle_cast<VulkanDescriptorSet*>(dsh);
+    vkCmdBindDescriptorSets(vulkanBufferObject->commandBuffer, VK_PIPELINE_BIND_POINT_COMPUTE,
+        pipelineLayout, 0, 1, &set->vkSet, 0, nullptr);
+}
+
+void VulkanRenderSystemBase::updateComputePushConstant(
+    filament::backend::Handle<filament::backend::HwCommandBuffer> cbh,
+    filament::backend::Handle<filament::backend::HwComputeProgram> computeProgramHandle,
+    void* pdata,
+    uint32_t size
+)
+{
+    VulkanComputeProgram* program = mResourceAllocator.handle_cast<VulkanComputeProgram*>(computeProgramHandle);
+    VulkanCommandBuffer2* cb = mResourceAllocator.handle_cast<VulkanCommandBuffer2*>(cbh);
+
+    VkPipelineLayout layout = program->getPipelineLayout();
+    
+    vkCmdPushConstants(
+        cb->commandBuffer,
+        layout,
+        VK_SHADER_STAGE_COMPUTE_BIT,
+        0, size, pdata);
+
+}
+
 void VulkanRenderSystemBase::dispatchComputeShader(int32_t x, int32_t y, int32_t z, 
     filament::backend::Handle<filament::backend::HwCommandBuffer>* cbh)
 {

@@ -63,7 +63,7 @@ material myrect
 			{
 				//texture studio_garden_px.jpg
 				//texture FlightHelmet_Materials_LeatherPartsMat_OcclusionRoughMetal.png
-				texture 5061699253647017043.png
+				texture container.jpg
 			}
 
 		}
@@ -71,6 +71,22 @@ material myrect
 }
 
 material shadow
+{
+	technique
+	{
+		pass
+		{
+			lighting off
+			shader shadow
+			texture_unit
+			{
+				texture awesomeface.png
+			}
+		}
+	}
+}
+
+material color
 {
 	technique
 	{

@@ -12,7 +12,7 @@
 #include "OgreRenderWindow.h"
 #include "OgreViewport.h"
 #include "OgreRenderable.h"
-#include "GameTableManager.h"
+//#include "GameTableManager.h"
 #include "OgreTextureManager.h"
 #include "OgreVertexData.h"
 #include "OgreIndexData.h"
@@ -360,7 +360,6 @@ void updateFrameData(
 }
 void ManualApplication::addUIPass()
 {
-	return;
 	/*CEGUIManager* ceguiManager = CEGUIManager::getSingletonPtr();
 	Ogre::Camera*  cam = ceguiManager->getCamera();
 	Ogre::SceneManager* sceneManager = ceguiManager->getSceneManager();

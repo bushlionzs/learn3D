@@ -38,9 +38,7 @@ typedef float  f32;
 typedef double f64;
 typedef unsigned char uchar;
 typedef unsigned long ulong;
-#ifndef NOT_USE_STD_STRING
-typedef std::string String;
-#endif
+
 
 #include "OgreException.h"
 #define ReleaseCOM(x) { if(x){ x->Release(); x = 0; } }

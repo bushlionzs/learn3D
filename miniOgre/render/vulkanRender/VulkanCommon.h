@@ -12,8 +12,8 @@
 #include <vk_mem_alloc.h>
 #include <tsl/robin_map.h>
 #include <utils/FixedCapacityVector.h>
-#include <SPIRV_Cross/spirv_glsl.hpp>
-
+#include <spirv-cross/spirv_glsl.hpp>
+#include <spirv-cross/spirv.hpp>
 VK_DEFINE_HANDLE(VmaAllocator)
 VK_DEFINE_HANDLE(VmaPool)
 using namespace bluevk;
@@ -105,7 +105,10 @@ struct GlslInputDesc
     uint32_t _size;
     spirv_cross::SPIRType _type;
     uint32_t _offset;
+    GlslInputDesc():_type(spv::Op::OpNop)
+    {
 
+    }
 };
 
 struct VkShaderModuleInfo

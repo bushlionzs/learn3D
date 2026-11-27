@@ -5,7 +5,9 @@
 namespace Ogre {
     enum LightType
     {
-        LightType_Direction = 0
+        LIGHT_DIRECTIONAL = 0,
+        LIGHT_OMNI,
+        LIGHT_SPOT
     };
 
 
@@ -68,7 +70,7 @@ namespace Ogre {
         float SpotPower = 64.0f;                            // spot light only
 
         uint32_t mLightNumber = 0;
-        LightType mLightType = LightType_Direction;
+        LightType mLightType = LIGHT_DIRECTIONAL;
         //for shadow only
 
         mutable Ogre::Matrix4 mViewMatrix;

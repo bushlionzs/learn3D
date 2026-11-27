@@ -327,11 +327,21 @@ namespace Ogre {
         */
         void getHSB(float& hue, float& saturation, float& brightness) const;
 
+
+        ColourValue srgb_to_linear()
+        {
+            return ColourValue(
+                r < 0.04045f ? r * (1.0f / 12.92f) : pow(float((r + 0.055) * (1.0 / (1.0 + 0.055))), 2.4f),
+                g < 0.04045f ? g * (1.0f / 12.92f) : pow(float((g + 0.055) * (1.0 / (1.0 + 0.055))), 2.4f),
+                b < 0.04045f ? b * (1.0f / 12.92f) : pow(float((b + 0.055) * (1.0 / (1.0 + 0.055))), 2.4f),
+                a);
+        }
         /// @deprecated
          void getHSB(float* hue, float* saturation, float* brightness) const
         {
             getHSB(*hue, *saturation, *brightness);
         }
+
 
         /** Function for writing to a stream.
         */

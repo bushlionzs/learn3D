@@ -110,7 +110,7 @@ void BasicApplication::ibl_init(RenderContext& context)
 }
 void BasicApplication::base1(RenderContext& context)
 {
-	ibl_init(context);
+	//ibl_init(context);
 	std::string projectDir = "D:\\godotProject\\Abandoned-Spaceship-Godot-Demo";
 	Ogre::ResourceManager::getSingletonPtr()->addDirectory(projectDir);
 

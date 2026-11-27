@@ -36,7 +36,7 @@ uint32_t  CalcConstantBufferByteSize(uint32_t byteSize)
     if (alignmentSize == 0)
     {
         auto* rs = Ogre::Root::getSingleton().getRenderSystem();
-        alignmentSize = rs->getAlignmentSize(BufferObjectBinding_Uniform);
+        alignmentSize = rs->getAlignmentSize(Ogre::BufferObjectBinding_Uniform);
     }
 
     return (byteSize + alignmentSize - 1) & ~(alignmentSize - 1);
@@ -49,7 +49,7 @@ uint32_t  CalcStoreBufferByteSize(uint32_t byteSize)
     if (alignmentSize == 0)
     {
         auto* rs = Ogre::Root::getSingleton().getRenderSystem();
-        alignmentSize = rs->getAlignmentSize(BufferObjectBinding_Storge);
+        alignmentSize = rs->getAlignmentSize(Ogre::BufferObjectBinding_Storge);
     }
     return (byteSize + alignmentSize) & ~alignmentSize;
 }

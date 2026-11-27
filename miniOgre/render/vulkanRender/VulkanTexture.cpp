@@ -123,6 +123,10 @@ void VulkanTexture::createInternalResourcesImpl(void)
     {
         int kk = 0;
     }
+    if (mName == "papermill.ktx")
+    {
+        int kk = 0;
+    }
     if (VK_FORMAT_UNDEFINED == mVulkanFormat)
     {
         mFormat = VulkanMappings::_getClosestSupportedPF(mTextureProperty._tex_format);

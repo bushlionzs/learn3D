@@ -104,6 +104,22 @@ public:
         const Handle<HwDescriptorSet>* descSets,
         uint32_t setCount)override;
 
+    virtual void bindComputePipeline(
+        filament::backend::Handle<filament::backend::HwComputeProgram> computeProgramHandle,
+        filament::backend::Handle<filament::backend::HwCommandBuffer> cbh);
+
+    virtual void bindDescriptorSet(
+        filament::backend::Handle<filament::backend::HwCommandBuffer> cbh,
+        filament::backend::Handle<filament::backend::HwComputeProgram> computeProgramHandle,
+        filament::backend::Handle<filament::backend::HwDescriptorSet>dsh);
+
+    virtual void updateComputePushConstant(
+        filament::backend::Handle<filament::backend::HwCommandBuffer> cbh,
+        filament::backend::Handle<filament::backend::HwComputeProgram> computeProgramHandle,
+        void* pdata,
+        uint32_t size
+    );
+
     void dispatchComputeShader(int32_t x, int32_t y, int32_t z,
         filament::backend::Handle<filament::backend::HwCommandBuffer>*)override;
 

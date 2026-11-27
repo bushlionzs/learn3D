@@ -136,7 +136,7 @@ void ShadowMap::base1(RenderContext& context)
 	mGameCamera->setMoveSpeed(10.0f);
 
 	light = mSceneManager->createLight("shadow");
-	light->setLightType(LightType_Direction, 0);
+	light->setLightType(LIGHT_DIRECTIONAL, 0);
 
 	mLightNode = root->createChildSceneNode("light");
 
@@ -411,7 +411,7 @@ void ShadowMap::base2(RenderContext& context)
 
     for (auto i = 0; i < NUM_CULLING_VIEWPORTS; i++)
     {
-        desc.mBindingType = BufferObjectBinding_Storge;
+        desc.mBindingType = BufferObjectBinding_Index;
         desc.mMemoryUsage = RESOURCE_MEMORY_USAGE_GPU_ONLY;
         desc.bufferCreationFlags = 0;
         desc.mElementCount = maxIndices;
@@ -834,7 +834,7 @@ void ShadowMap::base2(RenderContext& context)
         rasterState.depthWrite = true;
         rasterState.depthTest = true;
         rasterState.inverseFrontFaces = true;
-        rasterState.renderTargetCount = 1;
+        rasterState.renderTargetCount = 0;
         rasterState.pixelFormat[0] = Ogre::PixelFormat::PF_A8R8G8B8;
         rasterState.depthFunc = SamplerCompareFunc::COMPARE_OP_LESS_OR_EQUAL;
         auto meshDepthPipelineHandle = rs->createPipeline(rasterState, meshDepthHandle);

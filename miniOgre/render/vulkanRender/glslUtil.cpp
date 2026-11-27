@@ -9,8 +9,9 @@
 #include <shaderManager.h>
 #include <mutex>
 #include "OgreResourceManager.h"
-#include <spirv_cross/spirv_cross.hpp>
-#include <spirv_cross/spirv_hlsl.hpp>
+#include <spirv-cross/spirv_cross.hpp>
+#include <spirv-cross/spirv_glsl.hpp>
+//#include <spirv-cross/spirv_hlsl.hpp>
 
 
 
@@ -283,32 +284,32 @@ void spvToHlsl(
     const std::string& code, 
     std::string& hlslSource)
 {
-    std::vector<uint32_t> spirv;
+    //std::vector<uint32_t> spirv;
 
-    spirv.resize(code.size() / 4);
+    //spirv.resize(code.size() / 4);
 
-    memcpy(spirv.data(), code.c_str(), code.size());
+    //memcpy(spirv.data(), code.c_str(), code.size());
 
-    spirv_cross::CompilerHLSL compiler(spirv);
+    //spirv_cross::CompilerHLSL compiler(spirv);
 
-    // 获取着色器反射信息
-    spirv_cross::ShaderResources resources = compiler.get_shader_resources();
-    std::string original_name;
-    for (auto& ub : resources.uniform_buffers)
-    {
-        original_name = compiler.get_name(ub.base_type_id);
-        original_name.erase(original_name.size()-6, 6);
-        compiler.set_name(ub.base_type_id, original_name); // 确保使用原始名称
-    }
-    // 设置编译选项
-    spirv_cross::CompilerHLSL::Options options;
-    options.shader_model = 51; // 对应 HLSL Shader Model 5.1
-    
-    compiler.set_hlsl_options(options);
-    SPIRV_CROSS_NAMESPACE::HLSLVertexAttributeRemap attr;
+    //// 获取着色器反射信息
+    //spirv_cross::ShaderResources resources = compiler.get_shader_resources();
+    //std::string original_name;
+    //for (auto& ub : resources.uniform_buffers)
+    //{
+    //    original_name = compiler.get_name(ub.base_type_id);
+    //    original_name.erase(original_name.size()-6, 6);
+    //    compiler.set_name(ub.base_type_id, original_name); // 确保使用原始名称
+    //}
+    //// 设置编译选项
+    //spirv_cross::CompilerHLSL::Options options;
+    //options.shader_model = 51; // 对应 HLSL Shader Model 5.1
+    //
+    //compiler.set_hlsl_options(options);
+    //SPIRV_CROSS_NAMESPACE::HLSLVertexAttributeRemap attr;
 
-    // 编译 HLSL 代码
-    hlslSource = compiler.compile();
+    //// 编译 HLSL 代码
+    //hlslSource = compiler.compile();
 }
 
 
@@ -318,30 +319,30 @@ void spvToGlsl(
     const std::string& code,
     std::string& glslSource)
 {
-    std::vector<uint32_t> spirv;
+    //std::vector<uint32_t> spirv;
 
-    spirv.resize(code.size() / 4);
+    //spirv.resize(code.size() / 4);
 
-    memcpy(spirv.data(), code.c_str(), code.size());
+    //memcpy(spirv.data(), code.c_str(), code.size());
 
-    spirv_cross::CompilerGLSL compiler(spirv);
+    //spirv_cross::CompilerGLSL compiler(spirv);
 
-    // 获取着色器反射信息
-    spirv_cross::ShaderResources resources = compiler.get_shader_resources();
-    std::string original_name;
-    for (auto& ub : resources.uniform_buffers)
-    {
-        original_name = compiler.get_name(ub.base_type_id);
-    }
-    // 设置编译选项
-    spirv_cross::CompilerGLSL::Options options;
+    //// 获取着色器反射信息
+    //spirv_cross::ShaderResources resources = compiler.get_shader_resources();
+    //std::string original_name;
+    //for (auto& ub : resources.uniform_buffers)
+    //{
+    //    original_name = compiler.get_name(ub.base_type_id);
+    //}
+    //// 设置编译选项
+    //spirv_cross::CompilerGLSL::Options options;
 
 
-    std::string shortname = CommonUtils::getShortFilename(name);
-    
+    //std::string shortname = CommonUtils::getShortFilename(name);
+    //
 
-    // 编译 HLSL 代码
-    glslSource = compiler.compile();
+    //// 编译 HLSL 代码
+    //glslSource = compiler.compile();
 }
 
 bool translateToHlsl(

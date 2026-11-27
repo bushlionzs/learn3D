@@ -40,7 +40,8 @@ namespace Ogre {
             if (tp->_width == 0)
             {
                 ImageInfo info;
-                CImage::loadImageInfo(name, info, false);
+                bool cube = texProperty->_texType == TEX_TYPE_CUBE_MAP;
+                CImage::loadImageInfo(name, info, cube);
                 tp->_width = info.width;
                 tp->_height = info.height;
                 tp->_depth = info.depth;

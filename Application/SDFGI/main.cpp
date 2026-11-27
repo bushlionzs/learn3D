@@ -1,5 +1,5 @@
 #include "OgreHeader.h"
-#include "SDFGI.h"
+#include "SDFGI_Application.h"
 #include "platform_log.h"
 #include "ManualApplication.h"
 int main()

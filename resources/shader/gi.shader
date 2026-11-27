@@ -414,3 +414,33 @@ shader CompositePass
 		frag_shader  Composite.hlsl PS 
 	 }
 }
+
+
+shader SdfgiVoxelPass
+{
+    shader_unit
+	 {
+		shader_type vulkan
+		vertex_shader default_shader_rd.vertex.glsl main
+		frag_shader  default_shader_rd.frag.glsl main 
+	 }
+}
+
+shader SdfgiPreprocess
+{
+    shader_unit
+	 {
+		shader_type vulkan
+		compute_shader sdfgi_preprocess.glsl main
+	 }
+}
+
+shader SdfgiIntegrate
+{
+    shader_unit
+	 {
+		shader_type vulkan
+		compute_shader sdfgi_preprocess.glsl main
+	 }
+}
+
